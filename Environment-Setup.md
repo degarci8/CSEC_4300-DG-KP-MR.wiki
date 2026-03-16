@@ -1,5 +1,16 @@
 # Malware Analysis Environment Setup
 
+## Lab Architecture
+
+The malware analysis lab is hosted on a dedicated Proxmox server connected to a managed switch supporting VLAN segmentation.
+
+Network layout:
+
+Trusted LAN: 192.168.50.0/24  
+SOC/LAB VLAN: 192.168.70.0/24  
+Malware VLAN: 192.168.80.0/24
+
+An OPNsense firewall VM routes traffic between VLANs and enforces strict isolation rules to prevent malware from reaching the trusted network or internet.
 ## Objective
 Create a secure and isolated environment for analyzing ShadowV2 malware.
 
